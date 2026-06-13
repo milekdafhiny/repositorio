@@ -1,0 +1,134 @@
+/* --- Configurações Globais e Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0d1310; /* Fundo escuro tecnológico */
+    color: #e2e8f0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* --- Estrutura em Grade Assimétrica --- */
+.painel-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 20px;
+    max-width: 1200px;
+    width: 100%;
+}
+
+/* --- Estilo Base dos Cartões --- */
+.cartao {
+    background-color: #141e19;
+    border: 1px solid #1f3329;
+    border-radius: 16px;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+/* Efeito ao passar o mouse */
+.cartao:hover {
+    transform: translateY(-5px);
+    border-color: #4ade80; /* Brilho verde neon suave */
+}
+
+/* --- Modificações e Posicionamentos Específicos --- */
+
+/* O manifesto ocupa duas linhas verticais inteiras no lado esquerdo */
+.manifesto {
+    grid-row: span 2;
+    background: linear-gradient(135deg, #14281d 0%, #0b1a12 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-left: 5px solid #4ade80;
+}
+
+.manifesto h1 {
+    font-size: 2.5rem;
+    color: #ffffff;
+    margin: 15px 0;
+    line-height: 1.2;
+}
+
+.manifesto p {
+    color: #a7f3d0;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+.tag {
+    background-color: #1e3a2f;
+    color: #4ade80;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    width: fit-content;
+    text-transform: uppercase;
+}
+
+/* Estilos dos cartões menores */
+.sucessao h2, .produtividade h2, .equilibrio h2 {
+    color: #ffffff;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.sucessao p, .produtividade p, .equilibrio p {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Detalhes Decorativos */
+.numero-decorativo {
+    position: absolute;
+    bottom: -10px;
+    right: 10px;
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(74, 222, 128, 0.03); /* Número gigante e quase invisível ao fundo */
+    user-select: none;
+}
+
+.indicador-verde {
+    margin-top: 20px;
+    display: inline-block;
+    font-size: 0.85rem;
+    color: #4ade80;
+    font-weight: bold;
+}
+
+.indicador-verde::before {
+    content: "● ";
+    animation: piscar 1.5s infinite;
+}
+
+/* Animação para a luzinha do indicador verde */
+@keyframes piscar {
+    0% { opacity: 0.2; }
+    50% { opacity: 1; }
+    100% { opacity: 0.2; }
+}
+
+/* --- Responsividade (Para Celulares) --- */
+@media (max-width: 900px) {
+    .painel-container {
+        grid-template-columns: 1fr; /* Transforma tudo em uma coluna única */
+    }
+    
+    .manifesto {
+        grid-row: auto; /* Desfaz a ocupação de duas linhas */
+    }
+}
